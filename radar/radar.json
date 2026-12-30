@@ -1,0 +1,25 @@
+{
+ "skip": ["asgeirtj/system_prompts_leaks", "xtekky/gpt4free"],
+ "fields": {
+  "teams": { "title": "Teams of bots in a chat app", "keep": 25,
+   "queries": ["grok bot alternative", "topic:ai-agents topic:chat topic:desktop-app", "team of ai agents desktop", "topic:multi-agent topic:chat", "topic:personal-assistant topic:ai-agent", "openclaw", "topic:ai-assistant topic:self-hosted"],
+   "must": "agent|bot|assistant", "not": "awesome|tutorial|course|book|prompt collection|system prompt|trading|crypto|resume|job search",
+   "always": ["milind-soni/OpenMausBot", "openbot-hub/openbot", "HKUDS/nanobot", "NousResearch/hermes-agent", "AstrBotDevs/AstrBot", "leon-ai/leon"] },
+  "hands": { "title": "Hands: computer and browser", "keep": 20,
+   "queries": ["topic:computer-use", "topic:browser-agent", "topic:browser-automation topic:ai-agent", "topic:desktop-agent"],
+   "must": "agent|browser|computer|desktop|automation", "not": "awesome|tutorial|course|scraper api|captcha",
+   "always": ["browser-use/browser-use", "trycua/cua", "browserbase/stagehand", "vercel-labs/agent-desktop"] },
+  "code": { "title": "Coding agents with an open client", "keep": 20,
+   "queries": ["topic:coding-agent", "topic:ai-coding-agent", "codex gui", "opencode desktop", "claude code gui", "agent client protocol"],
+   "must": "code|coding|codex|opencode|agent client|developer", "not": "awesome|tutorial|course|book|leak|template",
+   "always": ["openai/codex", "anomalyco/opencode", "QwenLM/qwen-code"] },
+  "memory": { "title": "Memory, tools and channels", "keep": 15,
+   "queries": ["topic:agent-memory", "topic:llm-memory", "topic:mcp-server topic:gateway", "topic:whatsapp-bot topic:ai", "topic:telegram-bot topic:llm"],
+   "must": "memory|mcp|tool|channel|whatsapp|telegram|gateway", "not": "awesome|tutorial|course|spam|downloader",
+   "always": ["mem0ai/mem0"] },
+  "tests": { "title": "Benchmarks for agents", "keep": 15,
+   "queries": ["topic:agent-benchmark", "agent benchmark terminal", "computer use benchmark", "browser agent benchmark", "topic:benchmark topic:ai-agents"],
+   "must": "bench|eval", "not": "awesome|gpu|inference speed|serving",
+   "always": ["TIGER-AI-Lab/ClawBench"] }
+ }
+}

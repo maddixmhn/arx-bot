@@ -1,0 +1,15 @@
+name: radar
+# Once a month: reads GitHub again and shows what is new. It changes nothing by itself.
+on: { schedule: [{ cron: "0 4 4 * *" }], push: { paths: ["radar/*.mjs", "radar/radar.json", ".github/workflows/radar.yml"] }, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: radar
+jobs:
+  radar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node --test radar/tests/*.mjs && node radar/radar.mjs && cat radar/PROPOSALS.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: catalog, path: radar/ }
